@@ -3,8 +3,17 @@
 	import GuideList from '#lib/GuideList.svelte';
 	import Frameworks from '#lib/Frameworks.svelte';
 	import PackageCount from '#lib/PackageCount.svelte';
+	import { canonical_domain, match_domain } from '#lib/site.js';
+	import { onMount } from 'svelte';
 
 	let { data } = $props();
+
+	// The page is prerendered, so the real host is only known in the browser.
+	let domain = $state(canonical_domain);
+
+	onMount(() => {
+		domain = match_domain(location.hostname);
+	});
 </script>
 
 <svelte:head>
@@ -22,7 +31,7 @@
 <main class="page">
 	<div class="container">
 		<header class="hero">
-			<p class="eyebrow">esmodule.com</p>
+			<p class="eyebrow">{domain}</p>
 			<h1>What are <span class="highlight">ES modules</span>?</h1>
 
 			<p class="intro">
