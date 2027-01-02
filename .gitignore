@@ -1,6 +1,7 @@
 /node_modules
 /.svelte-kit
 /.wrangler
+/.cloudflare
 .env
 .env.*
 !.env.example
