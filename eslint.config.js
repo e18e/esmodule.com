@@ -12,7 +12,7 @@ const svelte_config = svelte_config_result?.config;
 
 export default defineConfig(
 	{
-		ignores: ['./worker-configuration.d.ts', './.svelte-kit', '/.wrangler', 'examples/**']
+		ignores: ['./.svelte-kit', '/.wrangler', '.cloudflare/', 'examples/**']
 	},
 	js.configs.recommended,
 	ts.configs.recommended,
